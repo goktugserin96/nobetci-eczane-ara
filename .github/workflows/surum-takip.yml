@@ -1,0 +1,99 @@
+# Force update without anyone at the keyboard. Every hour this job asks the App
+# Store which version of the app is live and writes it into the config the app
+# reads at launch (which file and keys: .github/surum-takip/ayarlar.json):
+#   latest  = the live version, at once (the app offers the update once)
+#   minimum = the live version once it has been live for 24 h (older builds must update)
+# It never lowers a value, and it leaves minimum alone when the new version needs
+# a newer iOS than the current minimum (people on that iOS could not update and
+# would be locked out). To stop it, for example after a bad release: set
+# "hold": true in ayarlar.json. Script and its record: .github/surum-takip/.
+name: Force update versions
+
+on:
+  schedule:
+    - cron: "23 * * * *"  # hourly, away from the top of the hour when GitHub delays jobs
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print what would change
+        type: boolean
+        default: false
+
+permissions:
+  contents: write  # commit the new versions
+  pages: write     # start a Pages build: pushes made with GITHUB_TOKEN do not start one
+
+concurrency:
+  group: surum-takip
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update minimum and latest from the App Store
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=.github/surum-takip/surum_takip.py
+          branch="$GITHUB_REF_NAME"
+          if [ "$DRY_RUN" = 1 ]; then
+            python3 "$script" --dry-run
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          message="$RUNNER_TEMP/commit-message.txt"
+          for attempt in 1 2 3; do
+            rm -f "$message"
+            python3 "$script" --message-file "$message"
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A
+              git commit -q -F "$message"
+            elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -ge $(( 30 * 86400 )) ]; then
+              # GitHub turns off a public repo's schedule after 60 days without
+              # activity, and a push is activity. Any commit restarts the 30 days.
+              git commit -q --allow-empty -m "Force update: keepalive (no commit for 30 days)"
+            else
+              break
+            fi
+            if git push -q origin "HEAD:$branch"; then
+              echo "pushed $(git rev-parse --short HEAD)"
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo "::error title=Force update::git push was rejected 3 times"
+              exit 1
+            fi
+            echo "push rejected (someone pushed meanwhile); starting again from the remote branch"
+            sleep $(( attempt * 5 ))
+            git fetch -q origin "$branch"
+            git reset -q --hard "origin/$branch"
+          done
+
+      - name: Make sure GitHub Pages serves this commit
+        if: env.DRY_RUN != '1'
+        shell: bash
+        run: |
+          set -uo pipefail
+          head=$(git rev-parse HEAD)
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" \
+            --jq '[(.commit // ""), (.status // ""), (.error.message // "")] | join("|")' 2>/dev/null) || latest=""
+          IFS='|' read -r built status error <<< "$latest" || true
+          if [ "${built:-}" = "$head" ]; then
+            echo "GitHub Pages: $status for ${head:0:7}"
+            if [ "$status" = errored ]; then
+              echo "::warning title=Force update::the GitHub Pages build of ${head:0:7} failed: ${error:-no message}"
+            fi
+          elif gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; then
+            echo "GitHub Pages: build requested for ${head:0:7} (last build: ${built:0:7} ${status:-none})"
+          else
+            echo "::warning title=Force update::could not request a GitHub Pages build for ${head:0:7}; the next run tries again"
+          fi

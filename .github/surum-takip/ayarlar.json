@@ -1,0 +1,13 @@
+{
+  "_about": "Read by surum_takip.py in the hourly workflow .github/workflows/surum-takip.yml. It writes latest (at once) and minimum (after grace_hours) into config_path from the App Store. \"hold\": true stops every change.",
+  "app": "Nöbetçi Eczane Ara",
+  "app_store_id": "6789538952",
+  "bundle_id": "com.gsmobil.nbe",
+  "storefronts": ["tr"],
+  "config_path": "config.json",
+  "minimum_key": ["ios", "minimum"],
+  "latest_key": ["ios", "latest"],
+  "state_path": ".github/surum-takip/durum.json",
+  "grace_hours": 24,
+  "hold": false
+}

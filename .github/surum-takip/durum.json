@@ -1,0 +1,10 @@
+{
+  "_about": "Written by surum_takip.py. first_seen: when the hourly job first saw the version live on the App Store; minimum follows grace_hours later. minimum_os: the iOS that version needs. first_seen null: seeded by hand, replaced by what the App Store says once the version is seen.",
+  "versions": {
+    "1.0.0": {
+      "first_seen": null,
+      "minimum_os": "15.0",
+      "note": "seeded 2026-12-18: App Store Connect lists minOsVersion 15.0 for build 23 (1.0.0) and build 26 (1.0.1)"
+    }
+  }
+}
