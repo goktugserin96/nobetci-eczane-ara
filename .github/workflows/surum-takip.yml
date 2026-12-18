@@ -32,7 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      GH_TOKEN: ${{ github.token }}
       PYTHONDONTWRITEBYTECODE: "1"
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
     steps:
@@ -80,6 +79,8 @@ jobs:
 
       - name: Make sure GitHub Pages serves this commit
         if: env.DRY_RUN != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}  # only this step talks to GitHub's API
         shell: bash
         run: |
           set -uo pipefail
