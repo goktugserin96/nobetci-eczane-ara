@@ -5,6 +5,10 @@
       "first_seen": null,
       "minimum_os": "15.0",
       "note": "seeded 2026-12-18: App Store Connect lists minOsVersion 15.0 for build 23 (1.0.0) and build 26 (1.0.1)"
+    },
+    "1.0.1": {
+      "first_seen": "2026-12-18T15:15:15Z",
+      "minimum_os": "15.0"
     }
   }
 }
