@@ -30,7 +30,7 @@ concurrency:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 9
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
@@ -84,17 +84,27 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          head=$(git rev-parse HEAD)
-          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" \
-            --jq '[(.commit // ""), (.status // ""), (.error.message // "")] | join("|")' 2>/dev/null) || latest=""
-          IFS='|' read -r built status error <<< "$latest" || true
-          if [ "${built:-}" = "$head" ]; then
-            echo "GitHub Pages: $status for ${head:0:7}"
-            if [ "$status" = errored ]; then
-              echo "::warning title=Force update::the GitHub Pages build of ${head:0:7} failed: ${error:-no message}"
+          # The truth is what the site serves, not a build's status: on 18.12 a build
+          # showed "built" while its deployment had failed (two deployments overlapped),
+          # so the site kept the old file. Compare the served config with the repo's.
+          path=$(python3 -c 'import json; print(json.load(open(".github/surum-takip/ayarlar.json"))["config_path"])')
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null) || site=""
+          if [ -z "$site" ]; then
+            echo "::warning title=Force update::could not read this repo's GitHub Pages address"
+            exit 0
+          fi
+          served() { curl -fsSL --max-time 20 "${site%/}/$path?t=$(date +%s)$RANDOM" 2>/dev/null; }
+          for i in 1 2 3 4 5 6 7 8; do
+            if [ "$(served)" = "$(cat "$path")" ]; then
+              echo "GitHub Pages serves the current $path"
+              exit 0
             fi
-          elif gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; then
-            echo "GitHub Pages: build requested for ${head:0:7} (last build: ${built:0:7} ${status:-none})"
+            sleep 30  # a deployment takes about a minute
+          done
+          # Still different after 4 minutes: ask for a new build and deployment. The
+          # next hourly run checks again, so a failed deployment heals itself.
+          if gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; then
+            echo "::warning title=Force update::$path on the site still differed from the repo; Pages build requested for $(git rev-parse --short HEAD)"
           else
-            echo "::warning title=Force update::could not request a GitHub Pages build for ${head:0:7}; the next run tries again"
+            echo "::warning title=Force update::$path on the site differs from the repo and a Pages build could not be requested"
           fi
