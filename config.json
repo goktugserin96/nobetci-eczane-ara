@@ -1,6 +1,6 @@
 {
   "ios": {
-    "minimum": "1.0.2",
+    "minimum": "1.0.6",
     "latest": "1.0.6"
   },
   "android": {
