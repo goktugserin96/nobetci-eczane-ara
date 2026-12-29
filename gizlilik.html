@@ -31,8 +31,8 @@
 
 <main id="icerik" class="wrap" tabindex="-1">
   <h1>Gizlilik Politikası</h1>
-  <p class="meta">Nöbetçi Eczane Ara · Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></p>
-  <p class="lead">Bu metin, Nöbetçi Eczane Ara uygulamasının hangi verileri, ne amaçla ve nasıl kullandığını ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını anlatır. Uygulamanın App Store'daki iPhone sürümü için geçerlidir ve uygulamadaki gizlilik politikasıyla aynı içeriği daha ayrıntılı verir.</p>
+  <p class="meta">Nöbetçi Eczane Ara · Son güncelleme: <time datetime="2026-12-29">29 Aralık 2026</time></p>
+  <p class="lead">Bu metin, Nöbetçi Eczane Ara uygulamasının hangi verileri, ne amaçla ve nasıl kullandığını ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını anlatır. Uygulamanın iPhone (App Store) ve Android (Google Play) sürümleri için geçerlidir ve uygulamadaki gizlilik politikasıyla aynı içeriği daha ayrıntılı verir.</p>
 
   <section class="summary" aria-labelledby="ozet">
     <h2 id="ozet">Kısaca</h2>
@@ -40,8 +40,8 @@
       <li>Uygulamada hesap yoktur. Adını, e-posta adresini ya da telefon numaranı istemeyiz.</li>
       <li>Uygulama konumunu yalnız telefonunda kullanır; geliştiriciye ya da eczane verisi kaynaklarına göndermez.</li>
       <li>Uygulamanın kendi sunucusu yoktur; uygulama geliştiriciye veri göndermez.</li>
-      <li>Abone değilsen Google AdMob reklamları gösterilir. Google bunun için cihaz kimlikleri ve IP adresinden tahmin edilen yaklaşık konum gibi verileri işler. Uygulama, Google'ın telefonunun konumunu almasını kapatır.</li>
-      <li>Abonelik ödemesini Apple alır; ödeme ve kart bilgilerini görmeyiz.</li>
+      <li>Abone değilsen Google AdMob reklamları gösterilir. Google bunun için cihaz kimlikleri ve IP adresinden tahmin edilen yaklaşık konum gibi verileri işler. Uygulama konumunu Google'ın reklam yazılımına vermez.</li>
+      <li>Abonelik ödemesini mağaza alır (iPhone'da Apple); ödeme ve kart bilgilerini görmeyiz.</li>
       <li>Favorilerin ve eczane listesi önbelleği yalnız telefonunda durur; uygulamayı silince silinir.</li>
     </ul>
   </section>
@@ -68,7 +68,7 @@
 
   <section>
     <h2 id="sorumlu">1. Veri sorumlusu</h2>
-    <p>Uygulamanın geliştiricisi ve KVKK anlamında veri sorumlusu, App Store'da geliştirici olarak görünen <strong>Goktug Serin</strong>'dir. Soruların ve başvuruların için <a href="mailto:destek@goktugserin.com">destek@goktugserin.com</a> adresine yazabilirsin (<a href="#iletisim">İletişim</a>).</p>
+    <p>Uygulamanın geliştiricisi ve KVKK anlamında veri sorumlusu, App Store'da ve Google Play'de geliştirici olarak görünen <strong>Goktug Serin</strong>'dir. Soruların ve başvuruların için <a href="mailto:destek@goktugserin.com">destek@goktugserin.com</a> adresine yazabilirsin (<a href="#iletisim">İletişim</a>).</p>
   </section>
 
   <section>
@@ -79,8 +79,8 @@
       <li>Uygulama yalnız kullanım sırasında geçerli konum iznini ister; arka planda konum alınmaz.</li>
       <li>Eczane listesi istenirken kaynaklara yalnız seçili il (gerekiyorsa ilçe) için istek gider; koordinatların gönderilmez. Bu istekler, hangi il ya da ilçenin listesine baktığını kaynağa gösterebilir.</li>
       <li>Harita görüntüleri (karolar), haritada baktığın bölge için OpenFreeMap'ten istenir; bu nedenle bu hizmet haritada baktığın bölgeyi görebilir.</li>
-      <li>iPhone'da konum izni verdiysen ve reklamlar açıksa (Reklamsız abone değilsen), Google'ın reklam yazılımı bu izinle telefonunun yaklaşık konumunu toplayabilir ve reklam sunmak ve ölçmek için kullanabilir (bkz. <a href="#reklam">Reklamlar</a>). Bunu istemiyorsan konum iznini kapatabilir ya da Reklamsız aboneliği kullanabilirsin.</li>
-      <li>İzin vermezsen il ve ilçeyi elle seçerek uygulamayı kullanmaya devam edebilirsin. İzni istediğin zaman değiştirebilirsin: iPhone'da Ayarlar'da Gizlilik ve Güvenlik'e, ardından Konum Servisleri'ne dokun.</li>
+      <li>iPhone'da Google'ın reklam yazılımı, konum izni verilmiş uygulamalarda telefonun yaklaşık konumunu da toplayabilir. Bu uygulama o toplamayı kapatır: reklamlar için bilinen, yalnız IP adresinden tahmin edilen yerdir (bkz. <a href="#reklam">Reklamlar</a>).</li>
+      <li>İzin vermezsen il ve ilçeyi elle seçerek uygulamayı kullanmaya devam edebilirsin. İzni istediğin zaman değiştirebilirsin: iPhone'da Ayarlar'da Gizlilik ve Güvenlik'e, ardından Konum Servisleri'ne dokun; Android'de Ayarlar'da Uygulamalar'a, Nöbetçi Eczane'ye, ardından İzinler'e dokun.</li>
     </ul>
   </section>
 
@@ -98,17 +98,18 @@
 
   <section>
     <h2 id="reklam">4. Reklamlar (Google AdMob)</h2>
-    <p>Abone olmayan kullanıcılara Google AdMob reklamları gösterilir: uygulama açılırken (ve bir süre sonra uygulamaya dönüşte) tam ekran reklam, ekranın altında banner ve uygulamanın her açılışında en fazla bir kez, haritada bir eczaneye dokunulduğunda tam ekran reklam.</p>
+    <p>Abone olmayan kullanıcılara Google AdMob reklamları gösterilir: ekranın altında banner ve uygulamanın her açılışında en fazla bir kez, bir eczaneye dokunulduğunda tam ekran reklam.</p>
     <p>Reklamları Google'ın yazılım kiti (Google Mobile Ads SDK) yükler. Google'ın açıklamalarına göre bu kit reklam sunmak, ölçmek ve hataları gidermek için şunları toplayabilir:</p>
     <ul>
-      <li>uygulamaya ya da geliştiriciye özgü cihaz kimlikleri,</li>
-      <li>yaklaşık konum: IP adresinden çıkarılan konum ve iPhone'da, uygulamaya konum izni verdiysen telefonunun yaklaşık konumu,</li>
+      <li>uygulamaya ya da geliştiriciye özgü cihaz kimlikleri; Android'de ayrıca telefonun reklam kimliği,</li>
+      <li>yaklaşık konum: IP adresinden çıkarılan konum,</li>
       <li>gösterilen reklamlar ve uygulama açılışı, dokunma gibi etkileşimler,</li>
       <li>çökme ve performans bilgileri.</li>
     </ul>
     <p>Google bu verileri kendi gizlilik politikasına göre işler: <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın, hizmetlerini kullanan uygulamalardaki bilgileri nasıl kullandığı</a>.</p>
     <ul>
       <li><strong>iPhone:</strong> Uygulama Apple'ın takip izni penceresini göstermez; bu yüzden reklam kimliğine (IDFA) erişilmez ve uygulamalar arası takip yapılmaz.</li>
+      <li><strong>Android:</strong> Google, telefonunun reklam kimliğini reklamları seçmek, ölçmek ve sahte tıklamaları önlemek için kullanabilir. Bu kimliği Ayarlar'da Google'a, ardından Reklamlar'a dokunup istediğin zaman sıfırlayabilir ya da silebilirsin; silersen uygulama aynı şekilde çalışır.</li>
       <li>Yasaların gerektirdiği bölgelerde (ör. Avrupa Ekonomik Alanı) reklam tercihlerin, Google'ın onay aracıyla (User Messaging Platform) sorulabilir.</li>
       <li>Reklamsız abonelik etkinken reklam yüklenmez ve gösterilmez; abonelik doğrulandıktan sonraki açılışlarda reklam yazılımı hiç başlatılmaz.</li>
     </ul>
@@ -116,7 +117,7 @@
 
   <section>
     <h2 id="abonelik">5. Abonelik ve ödemeler</h2>
-    <p>Reklamsız (Aylık) aboneliği App Store üzerinden satın alınır. Ödemeyi ve kart bilgilerini Apple işler; biz bu bilgileri görmeyiz.</p>
+    <p>Reklamsız (Aylık) aboneliği iPhone'da App Store üzerinden satın alınır; Android'de abonelik satışa açılırsa Google Play üzerinden alınır. Ödemeyi ve kart bilgilerini mağaza (Apple ya da Google) işler; biz bu bilgileri görmeyiz.</p>
     <p>Uygulama yalnız aboneliğin etkin olup olmadığını, telefonunda mağazanın kayıtlarından kontrol eder. Bu bilgi bize ya da başka bir sunucuya gönderilmez, yalnız telefonunda saklanır (bkz. <a href="#cihaz">Telefonunda saklananlar</a>). Apple ve Google ödeme verilerini kendi politikalarına göre işler: <a href="https://www.apple.com/tr/legal/privacy/">Apple Gizlilik Politikası</a>, <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>.</p>
   </section>
 
@@ -139,7 +140,7 @@
       <li><strong>Google:</strong> AdMob reklamları ve onay aracı (cihaz kimlikleri, yaklaşık konum, reklam etkileşimleri, tanılama bilgileri).</li>
       <li><strong>Cloudflare (ABD):</strong> Bize yazdığın e-postaları posta kutumuza iletir (Email Routing).</li>
       <li><strong>GitHub (ABD):</strong> Bu sayfaları barındırır. Uygulamanın 1.0.1 ve sonraki sürümleri açılışta ve uygulamaya dönüldüğünde güncelleme bilgisini (config.json) buradan okur; bu isteklerde IP adresin görülebilir.</li>
-      <li><strong>Apple:</strong> App Store ödemeleri ve abonelik kayıtları.</li>
+      <li><strong>Apple</strong> (iPhone) ya da <strong>Google Play</strong> (Android): ödemeler ve abonelik kayıtları.</li>
       <li><strong>OpenFreeMap ve Esri:</strong> harita ve uydu görüntüsü istekleri (IP adresi ve istenen harita bölgesi).</li>
       <li><strong>Eczane verisi kaynakları:</strong> eczacı odaları, belediyeler ve diğer herkese açık siteler (IP adresi ve istenen il ya da ilçe).</li>
       <li><strong>GitHub:</strong> bu sitenin barındırılması ve açtığın destek kayıtları (bkz. <a href="#site">Bu site ve destek kayıtları</a>).</li>
@@ -151,9 +152,9 @@
     <h2 id="hukuki-sebep">8. Toplama yöntemi ve hukuki sebep</h2>
     <p>Veriler elektronik ortamda toplanır: konum telefonunun konum servisinden, abonelik durumu mağazadan ve reklam verileri Google'ın yazılım kitiyle otomatik olarak; destek kayıtları ise GitHub'da senin yazdıklarından.</p>
     <ul>
-      <li>Uygulama konumu yalnız verdiğin izinle ve yalnız telefonunda kullanır; izni istediğin zaman geri alabilirsin. Google'ın reklam yazılımı da yaklaşık konumu ancak bu izin varsa telefondan alabilir.</li>
+      <li>Uygulama konumu yalnız verdiğin izinle ve yalnız telefonunda kullanır; izni istediğin zaman geri alabilirsin.</li>
       <li>Aboneliğin kontrolü, abonelik sözleşmesinin kurulması ve ifası için gereklidir (KVKK md. 5/2-c).</li>
-      <li>Reklam gösterimi, uygulamanın ücretsiz sunulabilmesi için meşru menfaatimize dayanır (KVKK md. 5/2-f). iPhone'da reklam kimliği (IDFA) kullanılmaz.</li>
+      <li>Reklam gösterimi, uygulamanın ücretsiz sunulabilmesi için meşru menfaatimize dayanır (KVKK md. 5/2-f). iPhone'da reklam kimliği (IDFA) kullanılmaz; Android'de reklam kimliğini telefonunun ayarlarından silebilirsin.</li>
       <li>Destek kayıtları, talebini yanıtlayabilmek için işlenir (KVKK md. 5/2-f).</li>
     </ul>
   </section>
@@ -165,7 +166,7 @@
       <li>Telefonundaki veriler uygulamayı silince silinir. Favorileri uygulama içinden tek tek kaldırabilirsin.</li>
       <li>Google'ın reklam verileri Google'ın saklama kurallarına tabidir (<a href="https://policies.google.com/technologies/retention?hl=tr">Google'ın veri saklama açıklaması</a>).</li>
       <li>Ödeme kayıtları Apple'ın ya da Google'ın politikalarına göre saklanır.</li>
-      <li>Cihaz ayarlarında izin verdiysen Apple, çökme verilerini ve kullanım istatistiklerini kimliğini belirlemeyecek biçimde geliştiricilerle paylaşır. Bunu Ayarlar'da Gizlilik ve Güvenlik'e, ardından Analizler ve İyileştirmeler'e dokunup Geliştiricilerle Paylaş'ı kapatarak durdurabilirsin (<a href="https://www.apple.com/tr/legal/privacy/data/tr/app-analytics">Apple: Uygulama analizi ve gizlilik</a>).</li>
+      <li>Cihaz ayarlarında izin verdiysen Apple, çökme verilerini ve kullanım istatistiklerini kimliğini belirlemeyecek biçimde geliştiricilerle paylaşır. Bunu Ayarlar'da Gizlilik ve Güvenlik'e, ardından Analizler ve İyileştirmeler'e dokunup Geliştiricilerle Paylaş'ı kapatarak durdurabilirsin (<a href="https://www.apple.com/tr/legal/privacy/data/tr/app-analytics">Apple: Uygulama analizi ve gizlilik</a>). Android'de telefonunun kullanım ve teşhis paylaşımı açıksa Google da çökme sayılarını kimliğini belirlemeyecek biçimde geliştiricilere gösterir.</li>
       <li>Konum iznini cihaz ayarlarından istediğin zaman geri alabilirsin; geri alma ileriye dönük olarak geçerli olur.</li>
       <li>Uygulamanın eczane verisi ve harita için kurduğu bağlantılar şifrelidir (HTTPS).</li>
     </ul>
@@ -173,7 +174,7 @@
 
   <section>
     <h2 id="cocuklar">10. Çocuklar</h2>
-    <p>Uygulama çocuklara yönelik değildir; genel kullanıcılar içindir. Hesap, ad ya da yaş bilgisi istemez ve çocuklardan bilerek kişisel veri toplamayız. Ebeveynler, Apple'ın Satın Alma İzni gibi aile denetimleriyle satın almaları onaya bağlayabilir; bu durumda abonelik ebeveyn onayından sonra başlar.</p>
+    <p>Uygulama çocuklara yönelik değildir; genel kullanıcılar içindir. Hesap, ad ya da yaş bilgisi istemez ve çocuklardan bilerek kişisel veri toplamayız. Ebeveynler, Apple'ın Satın Alma İzni ya da Google Family Link gibi aile denetimleriyle satın almaları onaya bağlayabilir; bu durumda abonelik ebeveyn onayından sonra başlar.</p>
   </section>
 
   <section>
